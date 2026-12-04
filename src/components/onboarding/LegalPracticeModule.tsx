@@ -1,8 +1,10 @@
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { Link } from "@tanstack/react-router";
 import { ArrowLeft, ArrowRight, Check, Network, UsersRound } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { BrandLogo } from "@/components/ucjc/BrandLogo";
+import { OrganizationChart } from "@/components/ucjc/OrganizationChart";
 import { ResourcesMenu } from "@/components/ucjc/ResourcesMenu";
 import { ProgressIndicator } from "@/components/onboarding/primitives";
 import { CheckList } from "@/components/ucjc/primitives";
@@ -25,6 +27,7 @@ function ChapterHeading({ number, title }: { number: string; title: string }) {
 }
 
 export function LegalPracticeModulePage() {
+  const chartTitleRef = useRef<HTMLHeadingElement>(null);
   const { hydrated, moduleProgress, completeSection, isSectionComplete, setLastVisited } = useProgress();
   const done = hydrated && isSectionComplete(legalPracticeId, "sua-atuacao");
   useEffect(() => { setLastVisited(legalPracticeId, "sua-atuacao"); }, [setLastVisited]);
@@ -63,7 +66,15 @@ export function LegalPracticeModulePage() {
                 <h3 className="mt-4 text-xl font-bold text-primary">{legalIntegration.management.title}</h3>
                 <p className="mt-3 text-sm leading-relaxed">{legalIntegration.management.text}</p>
                 <p className="mt-3 text-sm leading-relaxed text-muted-foreground">{legalIntegration.management.note}</p>
-                <Button variant="link" asChild className="mt-3 h-auto whitespace-normal px-0 text-left"><Link to="/" hash="estrutura">Consultar o organograma da UCJC<ArrowRight className="size-4 shrink-0" aria-hidden /></Link></Button>
+                <Dialog>
+                  <DialogTrigger asChild><Button variant="link" className="mt-3 h-auto min-h-11 whitespace-normal px-0 text-left"><Network className="size-4 shrink-0" aria-hidden />Consultar o organograma da UCJC</Button></DialogTrigger>
+                  <DialogContent closeLabel="Fechar organograma" aria-describedby={undefined} onOpenAutoFocus={(event) => { event.preventDefault(); chartTitleRef.current?.focus(); }} className="max-h-[90dvh] w-[calc(100%-2rem)] max-w-6xl grid-rows-[auto_minmax(0,1fr)] gap-0 overflow-hidden rounded-lg p-0 motion-reduce:animate-none">
+                    <DialogHeader className="border-b border-border px-5 py-5 pr-12 sm:px-8 sm:pr-14">
+                      <DialogTitle ref={chartTitleRef} tabIndex={-1} className="text-left text-xl leading-snug tracking-normal text-primary outline-none">Organograma da UCJC</DialogTitle>
+                    </DialogHeader>
+                    <div className="min-h-0 overflow-y-auto overscroll-contain px-4 pb-8 sm:px-8"><OrganizationChart /></div>
+                  </DialogContent>
+                </Dialog>
               </div>
               <div className="mt-10 border-t border-border pt-7">
                 <p className="flex items-center gap-2 text-xs font-bold uppercase text-primary"><UsersRound className="size-4" aria-hidden />Interfaces operacionais e de apoio</p>
