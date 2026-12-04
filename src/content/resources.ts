@@ -53,7 +53,7 @@ export const resourceGroups: { id: string; title: string; resources: Resource[] 
         title: "Repositório de Normativos Internos",
         description: "Consulta aos normativos do Sistema FIEPE.",
         icon: "library",
-        url: "https://pesenaibr.sharepoint.com/sites/RepositriodeDocumentosInternos/Documentos%20Compartilhados/Forms/AllItems.aspx?id=%2Fsites%2FRepositriodeDocumentosInternos%2FDocumentos%20Compartilhados%2FReposit%C3%B3rio%20de%20Documentos%20Internos%2F%C3%81reas%20Compartilhadas%2F%C3%81reas%20Compartilhadas%20%28FIEPE%2C%20IEL%2C%20SENAI%20E%20SESI%29%2FJur%C3%ADdico%20e%20Compliance%2FJur%C3%ADdico%2F01%2E%20NORMATIVOS%20INTERNOS&p=true&ga=1",
+        url: "https://pesenaibr.sharepoint.com/sites/RepositriodeDocumentosInternos/Documentos%20Compartilhados/Forms/AllItems.aspx?id=%2Fsites%2FRepositriodeDocumentosInternos%2FDocumentos%20Compartilhados%2FReposit%C3%B3rio%20de%20Documentos%20Internos%2F%C3%81reas%20Compartilhadas%2F%C3%81reas%20Compartilhadas%20%28FIEPE%2C%20IEL%2C%20SENAI%20E%20SESI%29%2FJur%C3%ADdico%20e%20Compliance%2FJur%C3%ADdico%2FNormativos%20internos&viewid=1e1c8837%2D026f%2D4bc7%2D814e%2De1aa77313bb1&p=true&ga=1",
       },
       {
         id: "orientacoes",
