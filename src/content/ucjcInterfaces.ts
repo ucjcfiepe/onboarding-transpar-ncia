@@ -115,7 +115,7 @@ export const interfaceEntities: InterfaceEntity[] = [
           "Termos aditivos",
           "Consultas jurídicas",
           "Termos de cooperação técnica",
-          "Contratos civis",
+          "Contratos de natureza civil",
         ],
         compliance: ["Consultas", "Due diligence de clientes"],
       },
