@@ -96,8 +96,8 @@ function Home() {
             Como a UCJC está organizada
           </h2>
           <p className="mt-4 text-[15px] leading-relaxed text-muted-foreground">
-            Conheça a estrutura da Unidade Compartilhada Jurídica e de Compliance e entenda como
-            suas gerências, coordenações e equipes se distribuem.
+            Conheça a estrutura da Unidade Compartilhada Jurídica e de Compliance e entenda como suas
+            gerências, coordenações e equipes se distribuem.
           </p>
         </div>
         <OrganizationChart />
@@ -224,16 +224,14 @@ function Home() {
           </div>
 
           <div className="mt-12 grid gap-6 lg:grid-cols-2">
-            {modules
-              .filter((m) => !m.hidden)
-              .map((m) => (
-                <ModuleCard
-                  key={m.id}
-                  module={m}
-                  progress={hydrated ? moduleProgress(m.id) : 0}
-                  {...(validResume(m.id) ? { resumeSectionId: validResume(m.id)! } : {})}
-                />
-              ))}
+            {modules.filter((m) => !m.hidden).map((m) => (
+              <ModuleCard
+                key={m.id}
+                module={m}
+                progress={hydrated ? moduleProgress(m.id) : 0}
+                {...(validResume(m.id) ? { resumeSectionId: validResume(m.id)! } : {})}
+              />
+            ))}
           </div>
         </div>
       </section>
@@ -244,6 +242,7 @@ function Home() {
           Onboarding da Unidade Compartilhada Jurídica e de Compliance — UCJC
         </p>
       </footer>
+
     </div>
   );
 }

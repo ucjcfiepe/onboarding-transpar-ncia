@@ -119,19 +119,13 @@
   );
 
   /* Sombras amplas e suaves */
-  --shadow-soft:
-    0 1px 2px color-mix(in oklab, var(--night) 6%, transparent),
+  --shadow-soft: 0 1px 2px color-mix(in oklab, var(--night) 6%, transparent),
     0 12px 32px -18px color-mix(in oklab, var(--night) 30%, transparent);
-  --shadow-lifted:
-    0 2px 4px color-mix(in oklab, var(--night) 6%, transparent),
+  --shadow-lifted: 0 2px 4px color-mix(in oklab, var(--night) 6%, transparent),
     0 24px 48px -22px color-mix(in oklab, var(--night) 38%, transparent);
   --shadow-glass: 0 24px 60px -28px color-mix(in oklab, var(--night) 55%, transparent);
   --resources-glass: color-mix(in oklab, var(--institutional) 24%, transparent);
-  --resources-glass-hover: color-mix(
-    in oklab,
-    var(--primary-foreground) 16%,
-    var(--resources-glass)
-  );
+  --resources-glass-hover: color-mix(in oklab, var(--primary-foreground) 16%, var(--resources-glass));
   --resources-glass-border: color-mix(in oklab, var(--primary-foreground) 40%, transparent);
   --shadow-resources: 0 12px 40px -12px color-mix(in oklab, var(--night) 28%, transparent);
 }
@@ -159,14 +153,8 @@
   animation: none;
 }
 @keyframes resources-open {
-  from {
-    opacity: 0;
-    transform: translateY(-6px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+  from { opacity: 0; transform: translateY(-6px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 @layer base {
@@ -299,35 +287,35 @@
         transparent 76%
       ),
       /* Azul claro — iluminação ampla no topo direito */
-        radial-gradient(
-          48% 58% at 82% 10%,
-          color-mix(in oklab, var(--sky-blue) 76%, transparent) 0%,
-          transparent 68%
-        ),
+      radial-gradient(
+        48% 58% at 82% 10%,
+        color-mix(in oklab, var(--sky-blue) 76%, transparent) 0%,
+        transparent 68%
+      ),
       /* Verde-água — brilho suave na lateral superior esquerda */
-        radial-gradient(
-          34% 44% at 5% 3%,
-          color-mix(in oklab, var(--teal) 72%, transparent) 0%,
-          transparent 64%
-        ),
+      radial-gradient(
+        34% 44% at 5% 3%,
+        color-mix(in oklab, var(--teal) 72%, transparent) 0%,
+        transparent 64%
+      ),
       /* Verde — extremidade inferior direita, presente e discreto */
-        radial-gradient(
-          34% 44% at 98% 94%,
-          color-mix(in oklab, var(--sesi) 66%, transparent) 0%,
-          transparent 62%
-        ),
+      radial-gradient(
+        34% 44% at 98% 94%,
+        color-mix(in oklab, var(--sesi) 66%, transparent) 0%,
+        transparent 62%
+      ),
       /* Laranja — contraste mais luminoso na extremidade inferior esquerda */
-        radial-gradient(
-          30% 38% at 5% 96%,
-          color-mix(in oklab, var(--senai) 78%, transparent) 0%,
-          transparent 60%
-        ),
+      radial-gradient(
+        30% 38% at 5% 96%,
+        color-mix(in oklab, var(--senai) 78%, transparent) 0%,
+        transparent 60%
+      ),
       /* Azul institucional — elo predominante entre os acentos */
-        radial-gradient(
-          70% 84% at 56% 56%,
-          color-mix(in oklab, var(--institutional) 78%, transparent) 0%,
-          transparent 78%
-        );
+      radial-gradient(
+        70% 84% at 56% 56%,
+        color-mix(in oklab, var(--institutional) 78%, transparent) 0%,
+        transparent 78%
+      );
     filter: blur(22px) saturate(1.16);
   }
 }
