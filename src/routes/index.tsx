@@ -7,6 +7,7 @@ import { ModuleCard } from "@/components/onboarding/ModuleCard";
 import { BrandLogo } from "@/components/ucjc/BrandLogo";
 import { ResourcesMenu } from "@/components/ucjc/ResourcesMenu";
 import { OrganizationChart } from "@/components/ucjc/OrganizationChart";
+import { InterfacesAtuacao } from "@/components/ucjc/InterfacesAtuacao";
 
 import { ProgressIndicator } from "@/components/onboarding/primitives";
 import { cn } from "@/lib/utils";
@@ -16,6 +17,10 @@ const description =
   "Jornada prática para entender como Jurídico, Compliance e Operações Jurídicas e de Compliance atuam no Sistema FIEPE, quando cada frente é acionada e como os processos se conectam.";
 
 export const Route = createFileRoute("/")({
+  validateSearch: (search: Record<string, unknown>) => ({
+    ...(typeof search["entidade"] === "string" ? { entidade: search["entidade"] } : {}),
+    ...(typeof search["area"] === "string" ? { area: search["area"] } : {}),
+  }),
   head: () => ({
     meta: [
       { title },
@@ -91,12 +96,15 @@ function Home() {
             Como a UCJC está organizada
           </h2>
           <p className="mt-4 text-[15px] leading-relaxed text-muted-foreground">
-            Conheça a estrutura da Unidade Compartilhada Jurídica e de Compliance e entenda como suas
-            gerências, coordenações e equipes se distribuem.
+            Conheça a estrutura da Unidade Compartilhada Jurídica e de Compliance e entenda como
+            suas gerências, coordenações e equipes se distribuem.
           </p>
         </div>
         <OrganizationChart />
       </section>
+
+      {/* Interfaces de atuação */}
+      <InterfacesAtuacao />
 
       {/* Frentes */}
       <section
@@ -216,14 +224,16 @@ function Home() {
           </div>
 
           <div className="mt-12 grid gap-6 lg:grid-cols-2">
-            {modules.filter((m) => !m.hidden).map((m) => (
-              <ModuleCard
-                key={m.id}
-                module={m}
-                progress={hydrated ? moduleProgress(m.id) : 0}
-                {...(validResume(m.id) ? { resumeSectionId: validResume(m.id)! } : {})}
-              />
-            ))}
+            {modules
+              .filter((m) => !m.hidden)
+              .map((m) => (
+                <ModuleCard
+                  key={m.id}
+                  module={m}
+                  progress={hydrated ? moduleProgress(m.id) : 0}
+                  {...(validResume(m.id) ? { resumeSectionId: validResume(m.id)! } : {})}
+                />
+              ))}
           </div>
         </div>
       </section>
@@ -234,7 +244,6 @@ function Home() {
           Onboarding da Unidade Compartilhada Jurídica e de Compliance — UCJC
         </p>
       </footer>
-
     </div>
   );
 }
