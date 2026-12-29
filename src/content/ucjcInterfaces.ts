@@ -157,7 +157,7 @@ export const interfaceEntities: InterfaceEntity[] = [
         cardName: "IEL Negócios",
         panelName: "IEL Negócios",
         icon: "partnership",
-        juridico: ["Consultas jurídicas", "Contratos", "Termos aditivos", "Termos em geral"],
+        juridico: ["Consultas jurídicas", "Contratos", "Termos aditivos", "Termos de Adesão"],
         compliance: ["Consultas", "Due diligence de clientes"],
       },
     ],
