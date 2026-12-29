@@ -39,12 +39,7 @@ export const interfaceEntities: InterfaceEntity[] = [
         cardName: "Engenharia",
         panelName: "Engenharia",
         icon: "engineering",
-        juridico: [
-          "Termos aditivos",
-          "Memorandos",
-          "Consultas jurídicas",
-          "Processos de seleção sem disputa",
-        ],
+        juridico: ["Termos aditivos", "Memorandos", "Consultas jurídicas"],
         compliance: [],
       },
       {
@@ -54,9 +49,9 @@ export const interfaceEntities: InterfaceEntity[] = [
         icon: "education",
         juridico: [
           "Consultas jurídicas",
-          "Termos em geral",
+          "Termos em geral (Termo de Cooperação, Termo de Adesão...)",
           "Termos aditivos",
-          "Processos de seleção sem disputa",
+          "Análise de documentação",
         ],
         compliance: ["Consultas"],
       },
@@ -65,12 +60,7 @@ export const interfaceEntities: InterfaceEntity[] = [
         cardName: "DSSI",
         panelName: "DSSI — Diretoria de Saúde e Segurança na Indústria",
         icon: "health",
-        juridico: [
-          "Termos aditivos",
-          "Consultas jurídicas",
-          "Processos de seleção sem disputa",
-          "Validação de termos de registro de preços",
-        ],
+        juridico: ["Termos aditivos", "Consultas jurídicas", "Parecer PAD"],
         compliance: [],
       },
       {
@@ -80,9 +70,8 @@ export const interfaceEntities: InterfaceEntity[] = [
         icon: "supplies",
         juridico: [
           "Análise de fase interna",
-          "Termos aditivos",
-          "Validação de termos de registro de preços",
-          "Termos de apostilamento",
+          "Elaboração e validação de termos de registro de preços e contratos",
+          "Processos de seleção sem disputa",
         ],
         compliance: ["Consultas"],
       },
@@ -91,19 +80,14 @@ export const interfaceEntities: InterfaceEntity[] = [
   {
     id: "senai",
     label: "SENAI",
-    defaultAreaId: "dit",
+    defaultAreaId: "engenharia",
     areas: [
       {
         id: "engenharia",
         cardName: "Engenharia",
         panelName: "Engenharia",
         icon: "engineering",
-        juridico: [
-          "Termos aditivos",
-          "Consultas jurídicas",
-          "Memorandos",
-          "Validação de termos de registro de preços",
-        ],
+        juridico: ["Termos aditivos", "Consultas jurídicas", "Memorandos"],
         compliance: [],
       },
       {
@@ -139,8 +123,8 @@ export const interfaceEntities: InterfaceEntity[] = [
         icon: "business",
         juridico: [
           "Análise de fase interna",
+          "Elaboração e validação de termos de registro de preços e contratos",
           "Processos de seleção sem disputa",
-          "Validação de termos de registro de preços",
           "Termos aditivos",
         ],
         compliance: ["Consultas"],

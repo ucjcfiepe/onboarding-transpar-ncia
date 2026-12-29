@@ -17,7 +17,7 @@ describe("UCJC interfaces catalog", () => {
   it("uses the DIT acronym on the card and its full name in the panel", () => {
     const senai = interfaceEntities.find((entity) => entity.id === "senai");
     const dit = senai?.areas.find((area) => area.id === "dit");
-    assert.equal(senai?.defaultAreaId, "dit");
+    assert.equal(senai?.defaultAreaId, "engenharia");
     assert.equal(dit?.cardName, "DIT");
     assert.equal(dit?.panelName, "DIT — Diretoria de Inovação e Tecnologia");
     assert.deepEqual(dit?.compliance, [
@@ -30,6 +30,10 @@ describe("UCJC interfaces catalog", () => {
     const sesi = interfaceEntities.find((entity) => entity.id === "sesi");
     const engenharia = sesi?.areas.find((area) => area.id === "engenharia");
     assert.deepEqual(engenharia?.compliance, []);
-    assert.equal(engenharia?.juridico.includes("Processos de seleção sem disputa"), true);
+    assert.deepEqual(engenharia?.juridico, [
+      "Termos aditivos",
+      "Memorandos",
+      "Consultas jurídicas",
+    ]);
   });
 });
