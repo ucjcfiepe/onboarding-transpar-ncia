@@ -204,8 +204,8 @@ export function InterfacesAtuacao() {
             Interfaces de atuação
           </h2>
           <p className="mt-4 text-[15px] leading-relaxed text-muted-foreground">
-            Conheça as principais demandas jurídicas e de compliance recebidas das áreas de negócio
-            do Sistema FIEPE.
+            Conheça as principais demandas jurídicas e de compliance dos nossos principais clientes
+            internos do Sistema FIEPE.
           </p>
         </header>
 
