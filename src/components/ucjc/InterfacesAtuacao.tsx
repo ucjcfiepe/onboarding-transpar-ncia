@@ -233,7 +233,7 @@ export function InterfacesAtuacao() {
             const tone = entityTones[entity.id];
             return (
               <TabsContent key={entity.id} value={entity.id} className="mt-0">
-                <p className="label-eyebrow mt-10">Áreas de negócio</p>
+                <p className="label-eyebrow mt-10">CLIENTES INTERNOS</p>
                 <div
                   className={cn(
                     "mt-5 grid gap-4 sm:grid-cols-2",
