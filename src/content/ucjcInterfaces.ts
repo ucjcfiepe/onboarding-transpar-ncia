@@ -49,8 +49,7 @@ export const interfaceEntities: InterfaceEntity[] = [
         icon: "education",
         juridico: [
           "Consultas jurídicas",
-          "Termos em geral (Termo de Cooperação, Termo de Adesão...)",
-          "Termos aditivos",
+          "Acordos de vontade: Termo de Cooperação, Termo de Adesão, Contratos, Termos Aditivos...",
           "Análise de documentação",
         ],
         compliance: ["Consultas"],
